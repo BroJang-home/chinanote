@@ -1,0 +1,192 @@
+/* ==========================================================================
+   css/trainer.css — 단어·문장 카드 트레이너(#/words, #/sentences) 전용 스타일.
+   css/style.css의 공통 컴포넌트(.trainer-card, .field-slot, .control-bar,
+   .sheet-*, .settings-field, .chip 등)는 그대로 쓰고, 이 파일은 중국어 카드에만
+   필요한 것(한자 글자 버튼, 병음·성조 색, 문장 루비 레이아웃, 장면 묶음 설정 UI)만
+   더하거나 덮어쓴다. docs/design.md 기준.
+   ========================================================================== */
+
+/* ---------- 토큰: 한자·병음 글꼴, 성조 색(design.md) ----------
+ * css/style.css가 아직 이 토큰들을 정의하지 않았을 수 있으므로 여기서도 같은 값으로
+ * 정의해 둔다(값이 같으므로 나중에 style.css가 정의해도 충돌 없음). */
+:root {
+  --font-zh: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+  --font-py: 'Segoe UI', 'Helvetica Neue', Roboto, 'Noto Sans', Arial, sans-serif;
+
+  --tone-1: #2458D6;
+  --tone-2: #15803D;
+  --tone-3: #A8570A;
+  --tone-4: #7E22CE;
+  --tone-5: var(--ink-soft, #73777D);
+}
+
+html[data-theme="dark"] {
+  --tone-1: #7FA6FF;
+  --tone-2: #5FCB83;
+  --tone-3: #F0A858;
+  --tone-4: #C79BF2;
+  --tone-5: var(--ink-soft, #8B9097);
+}
+
+[lang="zh-Hans"] { font-family: var(--font-zh); font-weight: 500; }
+
+.py, .tone-1, .tone-2, .tone-3, .tone-4, .tone-5 {
+  font-family: var(--font-py);
+}
+.tone-1 { color: var(--tone-1); }
+.tone-2 { color: var(--tone-2); }
+.tone-3 { color: var(--tone-3); }
+.tone-4 { color: var(--tone-4); }
+.tone-5 { color: var(--tone-5); }
+
+/* 카드 안의 한자 요소는 색을 칠하지 않는다(기본 잉크색). 성조는 병음 쪽에서만 표시한다. */
+.hz-char, .sent-hz, .sent-punct-ch {
+  font-family: var(--font-zh);
+  color: var(--ink);
+}
+
+/* ---------- 한자 글자 버튼(단어 카드, 문장 카드 공용) ----------
+ * 획순 데이터가 있는 글자만 옅은 점선 밑줄로 "누를 수 있음"을 표시한다.
+ * 없으면 버튼처럼 보이는 장식을 전혀 주지 않는다(눌러도 아무 일도 없다). */
+.hz-char {
+  display: inline-block;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  line-height: 1.15;
+  cursor: default;
+}
+.hz-char.has-strokes {
+  cursor: pointer;
+  border-bottom: 1.5px dotted var(--ink-faint);
+}
+.hz-char.has-strokes:hover { color: var(--accent); border-color: var(--accent); }
+.hz-char:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 단어 카드: 한자 ---------- */
+.card-hz-wrap {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-hz {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: center;
+}
+
+/* ---------- 단어·문장 카드 공용: 발음·뜻 빈칸 상자 ----------
+ * css/style.css의 .field-slot(점선 빈칸)을 그대로 쓴다. 이 파일은 값 영역
+ * 안쪽 레이아웃(병음 여러 음절, 뜻+한자어 두 줄)만 조정한다. */
+.card-fields { max-width: 100%; }
+
+.field-slot-value.card-py-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.field-slot-value.card-ko-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.field-slot:not(.blank) .field-slot-value.card-meaning-value {
+  display: inline-flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.card-meaning-text { color: var(--ink-soft); }
+.card-hanja-note {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+/* ---------- 문장 카드: 글자 위 병음 · 아래 한자(루비식) ---------- */
+.card-sent-wrap {
+  min-height: 120px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-sent {
+  width: 100%;
+  font-size: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  row-gap: 0.5em;
+}
+
+.sent-char {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+.sent-char.is-punct {
+  display: inline-flex;
+  flex-direction: row;
+  align-self: flex-end;
+}
+/* 단어 경계마다 살짝 간격을 둬 단어 덩어리가 보이게 한다 */
+.sent-char.word-start { margin-left: 0.28em; }
+
+.sent-py {
+  font-size: 0.38em;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.card-sent.blank .sent-py { visibility: hidden; }
+
+.sent-hz {
+  font-size: 1em;
+  font-weight: 700;
+}
+.sent-punct-ch {
+  font-size: 1em;
+  font-weight: 700;
+}
+
+/* ---------- 설정 화면: 장면(여행 장면 / 삶 이야기) 묶음 ---------- */
+.settings-axis-section { margin-bottom: 14px; }
+.settings-axis-section:last-child { margin-bottom: 0; }
+.settings-axis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.settings-axis-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.btn-select-all {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn-select-all:hover { text-decoration: underline; }
+
+/* ---------- 반응형: 좁은 화면에서 카드 글자 크기 살짝 축소 ---------- */
+@media (max-width: 380px) {
+  .card-hz { font-size: 42px; }
+  .card-sent { font-size: 21px; }
+}

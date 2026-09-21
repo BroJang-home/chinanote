@@ -1,0 +1,322 @@
+/* ==========================================================================
+   성조 화면(#/tones, #/tones/learn, #/tones/quiz, #/tones/pairs) 전용 스타일.
+   공용 토큰은 css/style.css를 그대로 쓴다. 아직 style.css에 없을 수 있는
+   성조·글꼴 토큰(--tone-1~5, --font-zh, --font-py)은 var(…, 기본값)으로
+   안전하게 대비한다(docs/design.md 색표와 같은 값). 모든 선택자는 .tones-
+   접두사 또는 이 화면 안에서만 만들어지는 .tones-view 아래로 묶는다.
+   ========================================================================== */
+
+.tones-view {
+  padding: 0 22px;
+  box-sizing: border-box;
+}
+
+/* ---------- 성조 색(.py.tone-N 공용 계약, PRD 4.4 · design.md) ---------- */
+.tone-1 { color: var(--tone-1, #2458D6); }
+.tone-2 { color: var(--tone-2, #15803D); }
+.tone-3 { color: var(--tone-3, #A8570A); }
+.tone-4 { color: var(--tone-4, #7E22CE); }
+.tone-5 { color: var(--tone-5, var(--ink-soft, #73777D)); }
+html[data-theme="dark"] .tone-1 { color: var(--tone-1, #7FA6FF); }
+html[data-theme="dark"] .tone-2 { color: var(--tone-2, #5FCB83); }
+html[data-theme="dark"] .tone-3 { color: var(--tone-3, #F0A858); }
+html[data-theme="dark"] .tone-4 { color: var(--tone-4, #C79BF2); }
+html[data-theme="dark"] .tone-5 { color: var(--tone-5, var(--ink-soft, #8B9097)); }
+
+.tones-hanzi {
+  font-family: var(--font-zh, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif);
+}
+.tones-py-word {
+  display: inline-flex;
+  gap: 2px;
+  font-family: var(--font-py, 'Segoe UI', 'Helvetica Neue', Roboto, 'Noto Sans', Arial, sans-serif);
+}
+.tones-py-word .py { font-weight: 700; }
+
+.tones-section-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+/* ---------- 성조 그래프(SVG): 5단계 헤어라인 + 성조 색 곡선 ---------- */
+.tones-graph {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.tones-graph-labels {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 0.62rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  padding: 2px 0;
+}
+.tones-graph-svg {
+  flex: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+}
+.tones-graph-svg--mini { width: 100%; height: 100%; }
+.tones-graph-hair { stroke: var(--line-2); stroke-width: 1; }
+.tones-graph-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tones-graph-line--dashed { stroke-width: 3; stroke-dasharray: 4 3; opacity: 0.85; }
+.tones-graph-dot { fill: currentColor; stroke: none; }
+
+.tones-graph-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.tones-graph-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+.tones-graph-legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 3px solid currentColor;
+}
+.tones-graph-legend-swatch.is-dashed { border-top-style: dashed; }
+
+/* ---------- #/tones 모음 ---------- */
+.tones-index-intro h2 { margin: 8px 0 4px; font-size: 1.3rem; font-weight: 700; }
+.tones-index-intro p { margin: 0; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.55; }
+.tones-index-hint {
+  margin: var(--space-2) 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- #/tones/learn ---------- */
+.tones-learn { padding-bottom: 120px; }
+.tones-learn-stage { padding-top: var(--space-2); }
+
+.tones-chapter { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tones-chapter-graph { width: 100%; max-width: 300px; margin: 0 auto; }
+.tones-chapter-nick { margin: var(--space-2) 0 4px; font-size: 1.3rem; font-weight: 700; }
+.tones-chapter-desc { margin: 0 0 6px; color: var(--ink-soft); line-height: 1.6; max-width: 44ch; }
+.tones-chapter-feel {
+  margin: var(--space-1) 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 44ch;
+}
+.tones-chapter-mistake { margin: 4px 0 0; color: var(--accent); font-size: 0.85rem; }
+
+.tones-example-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+.tones-example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--tap-min);
+  min-width: 76px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: transparent;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.tones-example:hover { border-color: var(--line-2); background: var(--fill); }
+.tones-example-hanzi { font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+.tones-example-py { font-size: 0.85rem; margin-top: 2px; }
+.tones-example-meaning { font-size: 0.76rem; color: var(--ink-faint); margin-top: 2px; }
+
+.tones-chapter--compare .tones-example-list--compare .tones-example { min-width: 84px; }
+
+.tones-compare-sequence { margin-top: var(--space-2); min-width: 160px; }
+.tones-example.is-playing { border-color: var(--accent); background: var(--accent-soft); }
+
+/* ---------- 경성(5성) 장: 작은 그래프 4개 ---------- */
+.tones-chapter-five-note {
+  margin: var(--space-1) 0 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 44ch;
+}
+.tones-five-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  margin-top: var(--space-2);
+}
+.tones-five-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+.tones-five-graph { width: 72px; height: 44px; }
+.tones-graph-svg--five { width: 100%; height: 100%; }
+.tones-five-label { margin: 0; font-size: 0.7rem; color: var(--ink-faint); }
+.tones-five-cell .tones-example { border: none; padding: 4px; min-width: 0; }
+.tones-five-cell .tones-example:hover { background: var(--fill); }
+.tones-five-cell .tones-example-hanzi { font-size: 1.3rem; }
+
+/* ---------- #/tones/quiz ---------- */
+.tones-quiz-select .empty-notice { margin-top: var(--space-2); }
+.tones-row-disabled { opacity: 0.55; }
+
+.tones-quiz-progress { padding-bottom: 110px; display: flex; flex-direction: column; gap: var(--space-2); }
+.tones-quiz-score { margin: 0; text-align: center; color: var(--ink-soft); font-weight: 600; font-size: 0.88rem; }
+.tones-quiz-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tones-quiz-prompt { margin: 0; font-size: 1.05rem; font-weight: 600; text-align: center; }
+.tones-quiz-subtitle { align-self: flex-start; margin: var(--space-1) 0 0; font-size: 0.78rem; color: var(--ink-faint); }
+
+.tones-quiz-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+}
+.tones-quiz-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+  min-height: var(--tap-min);
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.78rem;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.tones-quiz-option .tones-graph-svg--mini { width: 40px; height: 22px; }
+.tones-quiz-option:hover:not(:disabled) { border-color: var(--line-2); background: var(--fill); }
+.tones-quiz-option.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.tones-quiz-option.is-correct { border-color: var(--tone-2, #15803D); }
+.tones-quiz-option.is-wrong { border-color: var(--accent); color: var(--accent); }
+.tones-quiz-option:disabled { opacity: 0.55; }
+
+.tones-quiz-confirm { min-width: 160px; margin-top: 4px; }
+
+.tones-quiz-result { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; margin-top: 6px; }
+.tones-quiz-banner { margin: 0; font-weight: 700; font-size: 1rem; }
+.tones-quiz-banner.is-correct { color: var(--tone-2, #15803D); }
+.tones-quiz-banner.is-wrong { color: var(--accent); }
+.tones-quiz-answer { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.tones-quiz-answer-hanzi { font-size: 2.2rem; font-weight: 700; }
+.tones-quiz-answer-py { font-size: 1rem; }
+.tones-quiz-meaning { margin: 0; color: var(--ink-soft); }
+.tones-quiz-sandhi-note { margin: 0; color: var(--accent); font-size: 0.85rem; text-align: center; }
+.tones-quiz-answer-graph { width: 100%; max-width: 220px; }
+.tones-quiz-next { min-width: 160px; }
+
+/* ---------- #/tones/pairs ---------- */
+.tones-pairs-intro { margin: 8px 0 var(--space-2); color: var(--ink-soft); font-size: 0.85rem; }
+
+.tones-pairs-grid {
+  display: grid;
+  grid-template-columns: 38px repeat(5, 1fr);
+  gap: 4px;
+}
+.tones-pairs-cell {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+.tones-pairs-cell--head { font-weight: 600; color: var(--ink-faint); }
+.tones-pairs-cell--combo {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 3px 2px;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.tones-pairs-cell--combo:hover:not(:disabled) { border-color: var(--line-2); background: var(--fill); }
+.tones-pairs-cell--combo:disabled { border-color: transparent; opacity: 0.3; cursor: default; }
+.tones-pairs-cell--combo.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.tones-pairs-combo-label { font-size: 0.64rem; color: var(--ink-faint); }
+.tones-pairs-cell--combo .tones-graph-svg--mini { width: 100%; max-width: 48px; height: 18px; }
+
+.tones-pairs-detail { margin-top: var(--space-3); }
+.tones-pairs-detail-title { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
+.tones-pairs-detail-graph { max-width: 240px; margin: 0 auto var(--space-2); }
+
+.tones-word-row-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+
+.tones-sandhi { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.tones-sandhi-card { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.tones-sandhi-title { margin: 0 0 2px; font-weight: 700; }
+.tones-sandhi-rule { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.88rem; }
+.tones-sandhi-example {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+.tones-sandhi-written, .tones-sandhi-spoken { display: inline-flex; align-items: baseline; gap: 4px; }
+.tones-sandhi-label { font-size: 0.66rem; color: var(--ink-faint); }
+.tones-sandhi-arrow { color: var(--ink-faint); }
+.tones-sandhi-meaning { color: var(--ink-faint); font-size: 0.8rem; margin-left: auto; }
+
+/* ---------- 좁은 화면(폰 폭 360px) ---------- */
+@media (max-width: 380px) {
+  .tones-view { padding-left: 14px; padding-right: 14px; }
+  .tones-example { min-width: 68px; padding: 8px 10px; }
+  .tones-example-hanzi { font-size: 1.45rem; }
+  .tones-pairs-grid { grid-template-columns: 32px repeat(5, 1fr); gap: 3px; }
+  .tones-pairs-combo-label { font-size: 0.58rem; }
+  .tones-sandhi-meaning { margin-left: 0; width: 100%; }
+}
+
+/* ---------- 모션 최소화 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tones-view * { scroll-behavior: auto; }
+}

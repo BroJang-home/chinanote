@@ -1,0 +1,16 @@
+{
+  "name": "차이나 노트",
+  "short_name": "차이나노트",
+  "description": "성조·병음부터 한자·단어·문장까지, 여행에서 쓸 중국어를 익히는 개인용 학습 앱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBFBFA",
+  "theme_color": "#B3261E",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

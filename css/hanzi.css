@@ -1,0 +1,458 @@
+/* 한자 기초 화면(#/hanzi) 전용 스타일. 공용 컴포넌트(.segmented, .modal-overlay/.modal-dialog/
+ * .modal-close, .empty-notice 등)는 css/style.css를 그대로 쓴다. 색·간격·모서리는 전부
+ * css/style.css의 변수만 쓴다: 라이트/다크는 저절로 따라온다. */
+
+.hanzi-view {
+  padding: 0 22px;
+}
+
+.hanzi-tabs {
+  margin-bottom: var(--space-3);
+}
+
+.hanzi-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 한자란: 장 번호 + 제목 + 문단 + 예시 ---------- */
+.hanzi-intro-chapter {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.hanzi-intro-chapter:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hanzi-intro-chapter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: var(--space-1);
+}
+.hanzi-intro-chapter-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.hanzi-intro-chapter-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hanzi-intro-chapter-p {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.hanzi-intro-chapter-p:last-of-type {
+  margin-bottom: 0;
+}
+
+.hanzi-intro-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-2);
+}
+
+/* ---------- 예시 칩 (한자란·부수 모달 공용) ---------- */
+.hanzi-example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hanzi-example-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 72px;
+  min-height: 64px;
+  padding: 10px 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.hanzi-example-chip:hover {
+  border-color: var(--line-2);
+  background: var(--fill);
+}
+.hanzi-example-chip:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hanzi-example-zh {
+  font-family: var(--font-zh);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.hanzi-py-word {
+  display: inline-flex;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+.hanzi-py-missing {
+  color: var(--ink-faint);
+  font-size: 0.74rem;
+  font-family: var(--font-ui);
+  font-weight: 400;
+}
+
+.hanzi-example-meaning {
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.hanzi-example-icon {
+  color: var(--ink-faint);
+}
+.hanzi-example-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- 기본 획: 행 목록 ---------- */
+.hanzi-strokes-list {
+  border-top: 1px solid var(--line);
+  margin-bottom: var(--space-4);
+}
+
+.hanzi-stroke-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 4px;
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease;
+}
+.hanzi-stroke-row:hover {
+  background: var(--fill);
+}
+.hanzi-stroke-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.hanzi-stroke-zh {
+  flex: none;
+  width: 44px;
+  font-family: var(--font-zh);
+  font-size: 1.7rem;
+  text-align: center;
+  color: var(--ink);
+}
+
+.hanzi-stroke-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hanzi-stroke-name-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hanzi-stroke-ko {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.hanzi-stroke-desc {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.hanzi-stroke-example {
+  flex: none;
+  width: 36px;
+  font-family: var(--font-zh);
+  font-size: 1.4rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.hanzi-stroke-icon {
+  flex: none;
+  color: var(--ink-faint);
+}
+.hanzi-stroke-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- 획순의 큰 원칙 ---------- */
+.hanzi-rules-title {
+  margin: 0 0 var(--space-1);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.hanzi-rules-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.hanzi-rule-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hanzi-rule-row:last-child {
+  border-bottom: none;
+}
+
+.hanzi-rule-text {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.hanzi-rule-example {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-zh);
+  font-size: 1.2rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.hanzi-rule-example:hover {
+  border-color: var(--line-2);
+  background: var(--fill);
+}
+.hanzi-rule-example:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 부수: 소제목 + 격자 ---------- */
+.hanzi-radical-group {
+  margin-bottom: var(--space-3);
+}
+.hanzi-radical-group-title {
+  margin: 0 0 var(--space-1);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.hanzi-radical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 8px;
+}
+
+.hanzi-radical-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.hanzi-radical-cell:hover {
+  border-color: var(--line-2);
+  background: var(--fill);
+}
+.hanzi-radical-cell:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hanzi-radical-cell-char {
+  font-family: var(--font-zh);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.hanzi-radical-cell-name {
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+/* ---------- 부수 크게 보기 모달 ---------- */
+.hanzi-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.hanzi-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.hanzi-modal-char {
+  font-family: var(--font-zh);
+  font-size: clamp(2.6rem, 20vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.hanzi-modal-origin {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+.hanzi-modal-origin span {
+  font-family: var(--font-zh);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hanzi-modal-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.hanzi-modal-meaning {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.hanzi-modal-py-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.hanzi-modal-py-btn:hover {
+  border-color: var(--line-2);
+  background: var(--fill);
+}
+.hanzi-modal-py-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.hanzi-modal-py-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-faint);
+}
+
+.hanzi-modal-story {
+  align-self: stretch;
+  margin: var(--space-1) 0 0;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  text-align: left;
+}
+
+.hanzi-modal-examples-heading {
+  align-self: flex-start;
+  margin: var(--space-2) 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+.hanzi-modal-examples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ---------- 획순 버튼 (부수 글자 + 예시 글자 각각. Chinote.strokesPlayer가 있을 때만 보인다) ---------- */
+.hanzi-strokes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+.hanzi-strokes-btn:hover {
+  border-color: var(--line-2);
+  background: var(--fill);
+  color: var(--ink);
+}
+.hanzi-strokes-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.hanzi-strokes-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 360px) {
+  .hanzi-radical-grid {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  }
+}

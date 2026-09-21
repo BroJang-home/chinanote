@@ -1,0 +1,161 @@
+/* ==========================================================================
+   획순 (PRD 3.7) — js/strokes-player.js가 쓰는 스타일.
+   디자인은 docs/design.md를 따른다: 그림자·이모지 없음, 토큰(CSS 변수)만, 라이트/다크 공통,
+   터치 대상 최소 44px. 클래스 접두사는 모두 .strokes-.
+   ========================================================================== */
+
+/* ---------- 모달 ---------- */
+.strokes-dialog {
+  max-width: 400px;
+  padding: 44px 20px 20px;
+  text-align: center;
+}
+
+.strokes-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 병음(호출한 쪽이 opts.py를 줬을 때만 나온다). 성조 색은 병음 글자에만. */
+.strokes-py {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.strokes-host {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- 글자 캔버스 ---------- */
+.strokes-canvas {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* aspect-ratio를 모르는 브라우저를 위한 대비 */
+@supports not (aspect-ratio: 1 / 1) {
+  .strokes-canvas { height: 260px; }
+}
+
+.strokes-canvas.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.strokes-empty {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+.strokes-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 배경 십자 점선 가이드 */
+.strokes-grid line {
+  stroke: var(--line-2);
+  stroke-width: 3;
+  stroke-dasharray: 22 26;
+}
+
+/* 아직 안 그린 획: 옅은 회색 윤곽 채움 */
+.strokes-outline {
+  fill: var(--line-2);
+}
+
+/* 붓: clipPath(획 윤곽) 안에서만 보인다. 중심선을 아주 굵게 그어 획을 채운다. */
+.strokes-brush {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--motion) ease;
+}
+
+/* 지금 그리는 획만 포인트 색 */
+.strokes-stroke.is-drawing .strokes-brush { stroke: var(--accent); }
+.strokes-stroke.is-done .strokes-brush { stroke: var(--ink); }
+
+/* 획 번호(모션을 줄이는 설정일 때 보인다) */
+.strokes-num circle {
+  fill: var(--surface);
+  stroke: var(--line-2);
+  stroke-width: 3;
+}
+.strokes-num text {
+  font-family: var(--font-ui);
+  font-size: 52px;
+  font-weight: 700;
+  fill: var(--accent);
+}
+
+/* ---------- 획 수·현재 획 ---------- */
+.strokes-meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+.strokes-meta-count { font-weight: 600; color: var(--ink); }
+
+/* ---------- 버튼 ---------- */
+.strokes-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.strokes-btn {
+  min-height: var(--tap-min);
+  min-width: 72px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease,
+              opacity var(--motion-fast) ease;
+}
+.strokes-btn:hover { border-color: var(--line-2); background: var(--fill); }
+
+.strokes-btn--primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.strokes-btn--primary:hover { background: var(--accent); border-color: transparent; opacity: 0.92; }
+
+.strokes-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.strokes-btn:disabled:hover { border-color: var(--line); background: transparent; }
+.strokes-btn--primary:disabled:hover { background: var(--accent); }
+
+/* 좁은 화면에서도 버튼 세 개가 한 줄에 들어가게 */
+@media (max-width: 360px) {
+  .strokes-btn { min-width: 0; padding: 0 12px; font-size: 0.85rem; }
+}
+
+/* 모션을 줄이는 설정: 붓 색이 바뀌는 전환도 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  .strokes-brush { transition: none; }
+}
